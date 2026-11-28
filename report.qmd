@@ -1,0 +1,95 @@
+---
+title: "Preserved Semantic Integration and Preliminary Theta Alterations in Pediatric Cochlear Implant Users"
+subtitle: "Statistical analysis report"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    code-summary: "Show code"
+execute:
+  warning: false
+  message: false
+output-file: index.html
+---
+
+This page runs the analysis scripts in this repository on `study_data.csv` (deposited on OSF: <https://osf.io/t3ev2/>) and shows every table they produce. The code of each script can be opened under "Show code". The last section compares the values reported in the manuscript and the supplementary material with the values computed here.
+
+## Data and settings
+
+```{r}
+#| file: 00_config.R
+```
+
+```{r}
+#| echo: false
+report <- function(x, name, title) {
+  x <- as.data.frame(x)
+  num <- vapply(x, is.numeric, logical(1))
+  x[num] <- lapply(x[num], function(v) vapply(v, function(z)
+    if (is.na(z)) "" else format(signif(z, 6), scientific = z != 0 && abs(z) < 1e-4), ""))
+  cat("\n\n### ", title, "\n\n", sep = "")
+  print(knitr::kable(x, row.names = FALSE, align = "l"))
+  cat("\n")
+}
+```
+
+## N400 amplitude and latency
+
+```{r}
+#| file: 01_n400.R
+#| eval: false
+```
+
+```{r}
+#| echo: false
+#| results: asis
+source("01_n400.R")
+```
+
+## Oscillations and brain–behaviour associations
+
+```{r}
+#| file: 02_oscillations_and_behaviour.R
+#| eval: false
+```
+
+```{r}
+#| echo: false
+#| results: asis
+source("02_oscillations_and_behaviour.R")
+```
+
+## Group comparisons, checks and implant correlations
+
+```{r}
+#| file: 03_supplementary.R
+#| eval: false
+```
+
+```{r}
+#| echo: false
+#| results: asis
+source("03_supplementary.R")
+```
+
+## Comparison with the manuscript
+
+```{r}
+#| file: 04_verify_against_manuscript.R
+#| eval: false
+```
+
+```{r}
+#| echo: false
+#| results: asis
+source("04_verify_against_manuscript.R")
+```
+
+```{r}
+#| echo: false
+#| results: asis
+cat("\n\n")
+print(knitr::kable(VERIFY, row.names = FALSE, align = "l"))
+```
